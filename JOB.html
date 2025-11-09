@@ -1,0 +1,314 @@
+<html>
+<head>
+  <title>230191601038</title>
+  <script>
+    function checkLogin(event) {
+      event.preventDefault();
+      let username = document.getElementById("username").value;
+      let password = document.getElementById("password").value;
+      if (username === "admin" && password === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("applicationPage").style.display = "block";
+      } else {
+        alert("Invalid login. Try again!");
+      }
+    }
+
+    function calculateAge() {
+      let dob = document.getElementById("dob").value;
+      if (dob) {
+        let birthDate = new Date(dob);
+        let today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        let m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+        document.getElementById("age").value = age;
+      }
+    }
+
+    function confirmSubmit(event) {
+      event.preventDefault();
+      let sure = confirm("Are you sure you want to submit your application?");
+      if (sure) {
+        alert("✅ Application finished! Thank you for applying.");
+        window.location.href = "venkat.html"; // Redirect to success page
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #483939;
+      border-radius: 4px;
+    }
+    button {
+      background: #3a315c;
+      color: #fff;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #428db5;
+    }
+    legend {
+      font-weight: bold;
+      color: #070707;
+    }
+    fieldset label {
+      margin-right: 15px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="loginPage">
+    <h2>Login</h2>
+    <form onsubmit="checkLogin(event)">
+      <label>Username: </label>
+      <input type="text" id="username" required><br><br>
+      <label>Password: </label>
+      <input type="password" id="password" required><br><br>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- Application Form -->
+  <div id="applicationPage" style="display:none;">
+    <h2>Job Application Form</h2>
+    <form id="applicationForm" onsubmit="confirmSubmit(event)">
+      
+      <label>Full Name: </label>
+      <input type="text" name="fullName" required><br><br>
+
+      <label>Email: </label>
+      <input type="email" name="email" required><br><br>
+
+      <label>Phone Number: </label>
+      <input type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required><br><br>
+
+      <label>Address: </label>
+      <textarea name="address" rows="3" required></textarea><br><br>
+
+      <label>Date of Birth: </label>
+      <input type="date" id="dob" name="dob" onchange="calculateAge()" required><br><br>
+
+      <label>Age: </label>
+      <input type="text" id="age" readonly><br><br>
+
+      <fieldset>
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="male" required> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="other"> Other</label>
+      </fieldset><br>
+
+      <label for="qualification">Qualification: </label>
+      <select id="qualification" name="qualification" required>
+        <option value="">-- Select Qualification --</option>
+        <option value="highschool">High School</option>
+        <option value="diploma">Diploma</option>
+        <option value="bachelor">Bachelor's Degree</option>
+        <option value="master">Master's Degree</option>
+        <option value="phd">PhD / Doctorate</option>
+        <option value="other">Other</option>
+      </select><br><br>
+
+      <label>Years of Experience: </label>
+      <input type="number" name="experience" min="0" max="40" required><br><br>
+
+      <label>Technical Skills: </label>
+      <textarea name="skills" rows="3" placeholder="List your key skills" required></textarea><br><br>
+
+      <label>Upload Resume: </label>
+      <input type="file" name="resume" accept=".pdf,.doc,.docx" required><br><br>
+
+      <fieldset>
+        <legend>Job Preference</legend>
+        <label><input type="radio" name="jobPreference" value="Startup" required> Startup</label>
+        <label><input type="radio" name="jobPreference" value="Marketing"> Marketing</label>
+        <label><input type="radio" name="jobPreference" value="Information Technology"> IT</label>
+        <label><input type="radio" name="jobPreference" value="Artificial Intelligence"> AI</label>
+        <label><input type="radio" name="jobPreference" value="Software Development"> Software Development</label>
+      </fieldset><br>
+
+      <label>Why should we hire you? </label>
+      <textarea name="reason" rows="4" required></textarea><br><br>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
+
+<!-- Confirmation Page (NOOHU.html) -->
+<html>
+<head>
+  <title>230191601058</title>
+  <style>
+    h2 {
+      color: #2c7be5;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>✅ noohu, your Job Application Form has been Successfully Submitted!</h2>
+</body>
+</html>
+EMPLOYEE FEEDBACK FORM :
+<!DOCTYPE html>
+<html>
+<head>
+  <title>230191601040</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      color: #5e4e55;
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background: #dfdada;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    legend {
+      font-weight: bold;
+      color: #444444f0;
+    }
+    label {
+      font-weight: bold;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #e6d7d7;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    div span {
+      font-weight: bold;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #68a2e0;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #869bb2;
+    }
+  </style>
+</head>
+<body>
+  <h2>Employee Feedback Form</h2>
+  <form action="thank.html" method="post">
+    <fieldset>
+      <legend>Employee Details</legend>
+      <label for="name">Name (Optional):</label><br>
+      <input id="name" name="name" type="text" placeholder="Optional" /><br><br>
+
+      <label for="empid">Employee ID*:</label><br>
+      <input id="empid" name="empid" type="text" required /><br><br>
+
+      <label for="dept">Department*:</label><br>
+      <input id="dept" name="department" type="text" required /><br><br>
+
+      <label for="role">Designation/Role*:</label><br>
+      <input id="role" name="role" type="text" required /><br>
+    </fieldset><br>
+
+    <fieldset>
+      <legend>Feedback Section</legend>
+      <div>
+        <span>Work Environment*</span><br>
+        <label><input type="radio" name="environment" value="1" required>1</label>
+        <label><input type="radio" name="environment" value="2">2</label>
+        <label><input type="radio" name="environment" value="3">3</label>
+        <label><input type="radio" name="environment" value="4">4</label>
+        <label><input type="radio" name="environment" value="5">5</label>
+      </div> <br>
+
+      <div>
+        <span>Management & Support*</span><br>
+        <label><input type="radio" name="management" value="1" required>1</label>
+        <label><input type="radio" name="management" value="2">2</label>
+        <label><input type="radio" name="management" value="3">3</label>
+        <label><input type="radio" name="management" value="4">4</label>
+        <label><input type="radio" name="management" value="5">5</label>
+      </div><br>
+
+      <div>
+        <span>Work-Life Balance*</span><br>
+        <label><input type="radio" name="balance" value="1" required>1</label>
+        <label><input type="radio" name="balance" value="2">2</label>
+        <label><input type="radio" name="balance" value="3">3</label>
+        <label><input type="radio" name="balance" value="4">4</label>
+        <label><input type="radio" name="balance" value="5">5</label>
+      </div><br>
+
+      <div>
+        <span>Overall Satisfaction*</span><br>
+        <label><input type="radio" name="overall" value="1" required>1</label>
+        <label><input type="radio" name="overall" value="2">2</label>
+        <label><input type="radio" name="overall" value="3">3</label>
+        <label><input type="radio" name="overall" value="4">4</label>
+        <label><input type="radio" name="overall" value="5">5</label>
+      </div>
+    </fieldset> <br>
+
+    <fieldset>
+      <legend>Additional Comments</legend>
+      <textarea name="comments" rows="4" style="width:100%; border-radius:6px; padding:8px;"></textarea>
+    </fieldset><br>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+</body>
+</html>
